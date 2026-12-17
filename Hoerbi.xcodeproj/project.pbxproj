@@ -82,7 +82,7 @@
 		E7223B4DC9E240B2DDFBC025 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		FEB61BE8E5BA107A52E2752F /* SharedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedStore.swift; sourceTree = "<group>"; };
 		FEEDB577DF45D9201D29D54C /* HoerbiWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoerbiWidget.swift; sourceTree = "<group>"; };
-		"TEMP_E68EC429-1FB4-4A52-881E-C346CCD4074B" /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		"TEMP_5A47579D-071A-4C06-BF31-EB0D0F64E886" /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -153,10 +153,10 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		"TEMP_976AFC18-794D-4AF8-90EB-86A9F1A1A47A" /* hoerbi */ = {
+		"TEMP_63573F60-D309-432A-BF8D-50C3302D7648" /* hoerbi */ = {
 			isa = PBXGroup;
 			children = (
-				"TEMP_E68EC429-1FB4-4A52-881E-C346CCD4074B" /* Config.xcconfig */,
+				"TEMP_5A47579D-071A-4C06-BF31-EB0D0F64E886" /* Config.xcconfig */,
 			);
 			path = hoerbi;
 			sourceTree = "<group>";
@@ -340,7 +340,7 @@
 /* Begin XCBuildConfiguration section */
 		021369447A67010B0DE3B02A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_E68EC429-1FB4-4A52-881E-C346CCD4074B" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_5A47579D-071A-4C06-BF31-EB0D0F64E886" /* Config.xcconfig */;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = HoerbiWidget/HoerbiWidget.entitlements;
@@ -353,7 +353,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "com.$(unique_id).Hoerbi$(app_suffix).widget";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -428,7 +428,7 @@
 		};
 		70E3F4D2AC8ADC55E68A68CE /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_E68EC429-1FB4-4A52-881E-C346CCD4074B" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_5A47579D-071A-4C06-BF31-EB0D0F64E886" /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -441,13 +441,13 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.$(unique_id).Hoerbi$(app_suffix)";
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
 		B446E2000917738FEEAFE40C /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_E68EC429-1FB4-4A52-881E-C346CCD4074B" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_5A47579D-071A-4C06-BF31-EB0D0F64E886" /* Config.xcconfig */;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = HoerbiWidget/HoerbiWidget.entitlements;
@@ -460,7 +460,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "com.$(unique_id).Hoerbi$(app_suffix).widget";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -528,7 +528,7 @@
 		};
 		DF10F841F82CE2790806F621 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_E68EC429-1FB4-4A52-881E-C346CCD4074B" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_5A47579D-071A-4C06-BF31-EB0D0F64E886" /* Config.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
@@ -539,14 +539,14 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.$(unique_id).Hoerbi$(app_suffix).tests";
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Hoerbi.app/Hoerbi";
 			};
 			name = Debug;
 		};
 		EB2F3F8D40674DF37D37A1EE /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_E68EC429-1FB4-4A52-881E-C346CCD4074B" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_5A47579D-071A-4C06-BF31-EB0D0F64E886" /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -559,13 +559,13 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.$(unique_id).Hoerbi$(app_suffix)";
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
 		F30A7EB81092F75AA1F4E662 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_E68EC429-1FB4-4A52-881E-C346CCD4074B" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_5A47579D-071A-4C06-BF31-EB0D0F64E886" /* Config.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
@@ -576,7 +576,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.$(unique_id).Hoerbi$(app_suffix).tests";
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Hoerbi.app/Hoerbi";
 			};
 			name = Release;

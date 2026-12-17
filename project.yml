@@ -28,6 +28,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: "com.$(unique_id).Hoerbi$(app_suffix)"
+        TARGETED_DEVICE_FAMILY: "1"
         INFOPLIST_FILE: Hoerbi/Info.plist
         CODE_SIGN_ENTITLEMENTS: Hoerbi/Hoerbi.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -47,6 +48,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: "com.$(unique_id).Hoerbi$(app_suffix).widget"
+        TARGETED_DEVICE_FAMILY: "1"
         INFOPLIST_FILE: HoerbiWidget/Info.plist
         CODE_SIGN_ENTITLEMENTS: HoerbiWidget/HoerbiWidget.entitlements
         SKIP_INSTALL: YES
@@ -64,6 +66,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: "com.$(unique_id).Hoerbi$(app_suffix).tests"
+        TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: YES
 schemes:
   Hoerbi:
