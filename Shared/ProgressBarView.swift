@@ -32,6 +32,7 @@ struct ProgressBar: View {
                 Capsule()
                     .fill(Color.horbiPurple)
                     .frame(width: max(0, min(1, fraction)) * geo.size.width)
+                    .widgetAccentable()
             }
         }
         .frame(height: height)

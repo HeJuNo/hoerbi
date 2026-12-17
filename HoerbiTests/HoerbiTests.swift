@@ -1,6 +1,7 @@
 import XCTest
 import SwiftUI
 import UIKit
+import WidgetKit
 @testable import Hoerbi
 
 final class HoerbiTests: XCTestCase {
@@ -41,6 +42,8 @@ final class HoerbiTests: XCTestCase {
         XCTAssertEqual(quotas[3].availableText, "unbegrenzt")
         XCTAssertEqual(quotas[0].shortName, "Daten in Österreich")
         XCTAssertEqual(quotas[3].remainingFraction, 1.0, accuracy: 0.0001)
+        XCTAssertEqual(quotas[2].compactName, "Minuten/SMS EU")
+        XCTAssertEqual(quotas[3].accessibilityValueText.hasPrefix("Unbegrenzt"), true)
     }
 
     func testContractSelectionAndPrice() throws {
@@ -107,21 +110,28 @@ final class HoerbiRenderTests: XCTestCase {
         try snapshot(dashboard, size: CGSize(width: 393, height: 1300), name: "dashboard_large_text", largeText: true)
         try snapshot(login, size: phone, name: "login_dark", dark: true)
 
-        // Widget views are plain SwiftUI and render with ImageRenderer.
+        // Widget views render with ImageRenderer; 16 pt padding mimics the system content margins.
         let entry = HoerbiEntry(date: Date(), snapshot: .placeholder, failed: false)
-        let small = HoerbiWidgetEntryView(entry: entry, familyOverride: .systemSmall)
-            .frame(width: 170, height: 170).background(Color(.systemBackground))
-        let medium = HoerbiWidgetEntryView(entry: entry, familyOverride: .systemMedium)
-            .frame(width: 360, height: 170).background(Color(.systemBackground))
         let failedEntry = HoerbiEntry(date: Date(), snapshot: .placeholder, failed: true)
-        let smallOffline = HoerbiWidgetEntryView(entry: failedEntry, familyOverride: .systemSmall)
-            .frame(width: 170, height: 170).background(Color(.systemBackground))
-        for (name, size, view) in [("widget_small", CGSize(width: 170, height: 170), AnyView(small)),
-                                   ("widget_medium", CGSize(width: 360, height: 170), AnyView(medium)),
-                                   ("widget_offline", CGSize(width: 170, height: 170), AnyView(smallOffline))] {
+        let signedOut = HoerbiEntry(date: Date(), snapshot: nil, failed: false)
+        let widgets: [(String, CGSize, HoerbiEntry, WidgetFamily, ColorScheme)] = [
+            ("widget_small", CGSize(width: 158, height: 158), entry, .systemSmall, .light),
+            ("widget_medium", CGSize(width: 338, height: 158), entry, .systemMedium, .light),
+            ("widget_small_dark", CGSize(width: 158, height: 158), entry, .systemSmall, .dark),
+            ("widget_medium_dark", CGSize(width: 338, height: 158), entry, .systemMedium, .dark),
+            ("widget_offline", CGSize(width: 158, height: 158), failedEntry, .systemSmall, .light),
+            ("widget_signed_out", CGSize(width: 158, height: 158), signedOut, .systemSmall, .light),
+            ("widget_signed_out_medium", CGSize(width: 338, height: 158), signedOut, .systemMedium, .light),
+        ]
+        for (name, size, widgetEntry, family, scheme) in widgets {
+            let view = HoerbiWidgetEntryView(entry: widgetEntry, familyOverride: family)
+                .padding(16)
+                .frame(width: size.width, height: size.height)
+                .background(Color(uiColor: .secondarySystemBackground))
+                .environment(\.colorScheme, scheme)
             let renderer = ImageRenderer(content: view)
             renderer.proposedSize = ProposedViewSize(width: size.width, height: size.height)
-            renderer.scale = 2
+            renderer.scale = 3
             let image = try XCTUnwrap(renderer.uiImage)
             let png = try XCTUnwrap(image.pngData())
             try png.write(to: FileManager.default.temporaryDirectory.appendingPathComponent("render_\(name).png"))

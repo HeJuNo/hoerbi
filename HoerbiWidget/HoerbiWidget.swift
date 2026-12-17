@@ -41,7 +41,7 @@ struct HoerbiWidget: Widget {
             HoerbiWidgetEntryView(entry: entry)
         }
         .configurationDisplayName("Hörbi Verbrauch")
-        .description("Daten, Minuten/SMS und Guthaben deines Hörbi-Tarifs.")
+        .description("Zeigt Daten, Minuten/SMS und Guthaben deines Hörbi-Tarifs.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }

@@ -170,6 +170,17 @@ struct QuotaDisplay: Codable, Identifiable, Hashable {
         return min(max(available / total, 0), 1)
     }
 
+    // Shorter labels that still fit a widget row.
+    var compactName: String {
+        switch type {
+        case "12": return "Daten in Österreich"
+        case "13": return "Daten in der EU"
+        case "11": return "Minuten/SMS EU"
+        case "10": return "Minuten/SMS AT & EU"
+        default: return shortName
+        }
+    }
+
     var validityText: String? {
         Fmt.dateTime(endDate).map { "Gültig bis \($0)" }
     }

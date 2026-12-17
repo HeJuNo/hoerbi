@@ -13,3 +13,5 @@ fastlane/screenshots
 fastlane/test_output
 
 ._*
+
+.skillopt-sleep/
