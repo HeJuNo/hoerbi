@@ -62,6 +62,12 @@ platform :ios do
 
     define_bundle.call("Hoerbi", APP_IDENTIFIER)
     define_bundle.call("Hoerbi Widget", WIDGET_IDENTIFIER)
+
+    UI.important(
+      "Manual step required: open https://developer.apple.com/account/resources/identifiers/list, " \
+      "select #{APP_IDENTIFIER} and #{WIDGET_IDENTIFIER} -> App Groups -> Configure, and assign " \
+      "group.com.#{TEAMID}.Hoerbi#{APP_SUFFIX}. Apple has no API for this assignment."
+    )
   end
 
   desc "Provision Certificates and Profiles"

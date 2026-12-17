@@ -34,9 +34,10 @@ Ein leeres **privates** GitHub-Repository `<dein-GitHub-Name>/Match-Secrets` anl
 Reihenfolge im Tab **Actions**:
 
 1. **1. Add Identifiers** – legt die App-IDs `com.<TEAMID>.Hoerbi` und `com.<TEAMID>.Hoerbi.widget` mit der Capability „App Groups“ an.
-2. **App in App Store Connect anlegen** (einmalig, manuell): [My Apps](https://appstoreconnect.apple.com/apps) → **+ → New App** → Plattform iOS, Name z. B. „Hörbi Status“, Sprache Deutsch, Bundle ID `com.<TEAMID>.Hoerbi`, SKU beliebig.
-3. **2. Create Certificates** – erzeugt Verteilzertifikat und Provisioning Profiles über `fastlane match` (Option `nuke` nur wählen, wenn Zertifikate/Profile neu aufgebaut werden sollen).
-4. **3. Build Hoerbi** – baut die App, lädt das IPA hoch und lädt es zu TestFlight hoch. Startet wöchentlich automatisch (Builds in TestFlight verfallen nach 90 Tagen) oder jederzeit über **Run workflow**.
+2. **App Group zuordnen (einmalig, manuell)** – Apple bietet dafür keine API: [Identifiers](https://developer.apple.com/account/resources/identifiers/list) → `com.<TEAMID>.Hoerbi` → **App Groups → Configure** → App Group `group.com.<TEAMID>.Hoerbi` anlegen/auswählen und speichern. Dasselbe für `com.<TEAMID>.Hoerbi.widget` mit derselben App Group wiederholen. Ohne diesen Schritt schlägt der Build mit `Provisioning profile ... doesn't support the group.com.<TEAMID>.Hoerbi App Group` fehl.
+3. **App in App Store Connect anlegen** (einmalig, manuell): [My Apps](https://appstoreconnect.apple.com/apps) → **+ → New App** → Plattform iOS, Name z. B. „Hörbi Status“, Sprache Deutsch, Bundle ID `com.<TEAMID>.Hoerbi`, SKU beliebig.
+4. **2. Create Certificates** – erzeugt Verteilzertifikat und Provisioning Profiles über `fastlane match`. Nach dem Zuordnen der App Group (Schritt 2) die Option **nuke** aktivieren, damit die Profile mit der App Group neu erstellt werden.
+5. **3. Build Hoerbi** – baut die App, lädt das IPA hoch und lädt es zu TestFlight hoch. Startet wöchentlich automatisch (Builds in TestFlight verfallen nach 90 Tagen) oder jederzeit über **Run workflow**.
 
 ## 4. TestFlight installieren
 
