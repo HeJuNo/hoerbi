@@ -1,0 +1,15 @@
+.DS_Store
+build/
+buildlog/
+artifacts/
+*.ipa
+*.dSYM.zip
+*.xcresult
+xcuserdata/
+DerivedData/
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+
+._*

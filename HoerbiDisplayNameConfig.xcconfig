@@ -1,0 +1,11 @@
+//
+//  HoerbiDisplayNameConfig.xcconfig
+//
+//  Use this file to configure instance-specific settings.
+//
+
+// App Suffix: Used to differentiate the App Group identifier between instances.
+app_suffix =
+
+// Display name shown on the home screen and in TestFlight.
+display_name = Hörbi

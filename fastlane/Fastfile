@@ -1,0 +1,161 @@
+default_platform(:ios)
+
+TEAMID = ENV["TEAMID"]
+GH_PAT = ENV["GH_PAT"]
+GITHUB_WORKSPACE = ENV["GITHUB_WORKSPACE"]
+GITHUB_REPOSITORY_OWNER = ENV["GITHUB_REPOSITORY_OWNER"]
+FASTLANE_KEY_ID = ENV["FASTLANE_KEY_ID"]
+FASTLANE_ISSUER_ID = ENV["FASTLANE_ISSUER_ID"]
+FASTLANE_KEY = ENV["FASTLANE_KEY"]
+ENV["FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT"] = "120"
+
+# Reads the per-app suffix so the same Fastfile works for sister repository instances.
+def hoerbi_app_suffix
+  root = GITHUB_WORKSPACE || File.expand_path("..", __dir__)
+  path = File.join(root, "HoerbiDisplayNameConfig.xcconfig")
+  return "" unless File.exist?(path)
+
+  File.foreach(path) do |line|
+    next if line.strip.start_with?("//")
+    if (match = line.match(/^\s*app_suffix\s*=\s*(.*)$/))
+      return match[1].strip
+    end
+  end
+  ""
+end
+
+APP_SUFFIX = hoerbi_app_suffix
+APP_IDENTIFIER = "com.#{TEAMID}.Hoerbi#{APP_SUFFIX}"
+WIDGET_IDENTIFIER = "#{APP_IDENTIFIER}.widget"
+XCODEPROJ = "#{GITHUB_WORKSPACE}/Hoerbi.xcodeproj"
+
+def api_key
+  app_store_connect_api_key(
+    key_id: "#{FASTLANE_KEY_ID}",
+    issuer_id: "#{FASTLANE_ISSUER_ID}",
+    key_content: "#{FASTLANE_KEY}"
+  )
+end
+
+def match_auth
+  Base64.strict_encode64("#{GITHUB_REPOSITORY_OWNER}:#{GH_PAT}")
+end
+
+platform :ios do
+  desc "Provision Identifiers"
+  lane :identifiers do
+    setup_ci if ENV['CI']
+    ENV["MATCH_READONLY"] = false.to_s
+    api_key
+
+    define_bundle = lambda do |name, identifier|
+      bundle_id = Spaceship::ConnectAPI::BundleId.find(identifier) || Spaceship::ConnectAPI::BundleId.create(
+        name: name,
+        identifier: identifier,
+        platform: "IOS"
+      )
+      existing = bundle_id.get_capabilities.map(&:capability_type)
+      unless existing.include?(Spaceship::ConnectAPI::BundleIdCapability::Type::APP_GROUPS)
+        bundle_id.create_capability(Spaceship::ConnectAPI::BundleIdCapability::Type::APP_GROUPS)
+      end
+    end
+
+    define_bundle.call("Hoerbi", APP_IDENTIFIER)
+    define_bundle.call("Hoerbi Widget", WIDGET_IDENTIFIER)
+  end
+
+  desc "Provision Certificates and Profiles"
+  lane :certs do
+    setup_ci if ENV['CI']
+    ENV["MATCH_READONLY"] = false.to_s
+    api_key
+
+    match(
+      type: "appstore",
+      force: false,
+      verbose: true,
+      git_basic_authorization: match_auth,
+      app_identifier: [APP_IDENTIFIER, WIDGET_IDENTIFIER]
+    )
+  end
+
+  desc "Build Hoerbi"
+  lane :build_Hoerbi do
+    setup_ci if ENV['CI']
+
+    update_project_team(path: XCODEPROJ, teamid: "#{TEAMID}")
+
+    key = api_key
+    previous_build_number = begin
+      latest_testflight_build_number(app_identifier: APP_IDENTIFIER, api_key: key)
+    rescue
+      0
+    end
+    increment_build_number(xcodeproj: XCODEPROJ, build_number: previous_build_number + 1)
+
+    match(
+      type: "appstore",
+      git_basic_authorization: match_auth,
+      app_identifier: [APP_IDENTIFIER, WIDGET_IDENTIFIER]
+    )
+
+    mapping = Actions.lane_context[SharedValues::MATCH_PROVISIONING_PROFILE_MAPPING]
+
+    update_code_signing_settings(
+      path: XCODEPROJ,
+      profile_name: mapping[APP_IDENTIFIER],
+      code_sign_identity: "iPhone Distribution",
+      targets: ["Hoerbi"]
+    )
+    update_code_signing_settings(
+      path: XCODEPROJ,
+      profile_name: mapping[WIDGET_IDENTIFIER],
+      code_sign_identity: "iPhone Distribution",
+      targets: ["HoerbiWidgetExtension"]
+    )
+
+    gym(
+      export_method: "app-store",
+      scheme: "Hoerbi",
+      output_name: "Hoerbi.ipa",
+      configuration: "Release",
+      destination: "generic/platform=iOS",
+      buildlog_path: "buildlog",
+      export_options: {
+        provisioningProfiles: {
+          APP_IDENTIFIER => mapping[APP_IDENTIFIER],
+          WIDGET_IDENTIFIER => mapping[WIDGET_IDENTIFIER]
+        }
+      }
+    )
+
+    copy_artifacts(
+      target_path: "artifacts",
+      artifacts: ["*.mobileprovision", "*.ipa", "*.dSYM.zip"]
+    )
+  end
+
+  desc "Push to TestFlight"
+  lane :release do
+    upload_to_testflight(
+      api_key: api_key,
+      skip_submission: false,
+      ipa: "Hoerbi.ipa",
+      skip_waiting_for_build_processing: true
+    )
+  end
+
+  desc "Nuke Certs"
+  lane :nuke_certs do
+    setup_ci if ENV['CI']
+    ENV["MATCH_READONLY"] = false.to_s
+    api_key
+
+    match_nuke(
+      type: "appstore",
+      team_id: "#{TEAMID}",
+      skip_confirmation: true,
+      git_basic_authorization: match_auth
+    )
+  end
+end

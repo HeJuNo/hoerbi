@@ -1,0 +1,6 @@
+#include? "HoerbiConfigOverride.xcconfig"
+#include? "HoerbiDisplayNameConfig.xcconfig"
+
+unique_id = ${DEVELOPMENT_TEAM}
+APP_GROUP_ID = group.com.$(unique_id).Hoerbi$(app_suffix)
+MARKETING_VERSION = 1.0.0

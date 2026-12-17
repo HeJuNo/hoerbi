@@ -1,0 +1,37 @@
+name: 2. Create Certificates
+run-name: Create Certificates (${{ github.ref_name }})
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      nuke:
+        description: "Delete Match certificates/profiles first and recreate them"
+        type: boolean
+        default: false
+
+env:
+  FASTLANE_SKIP_UPDATE_CHECK: true
+
+jobs:
+  create_certs:
+    name: Certificates
+    runs-on: xcode-27
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v5
+
+      - name: Install Project Dependencies
+        run: bundle install
+
+      - name: Sync clock
+        run: sudo sntp -sS time.windows.com
+
+      - name: Fastlane Certificates
+        run: bundle exec fastlane ${{ inputs.nuke && 'nuke_certs' || 'certs' }}
+        env:
+          TEAMID: ${{ secrets.TEAMID }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+          FASTLANE_KEY_ID: ${{ secrets.FASTLANE_KEY_ID }}
+          FASTLANE_ISSUER_ID: ${{ secrets.FASTLANE_ISSUER_ID }}
+          FASTLANE_KEY: ${{ secrets.FASTLANE_KEY }}
