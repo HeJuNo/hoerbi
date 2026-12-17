@@ -44,14 +44,14 @@ final class HoerbiTests: XCTestCase {
 
     func testContractSelectionAndPrice() throws {
         let json = """
-        [{"id":1,"contractId":"A","msisdn":"4369913485400","contractName":"Alt","status":{"id":2,"description":"inaktiv"},"charges":[]},
-         {"id":2,"contractId":"B","msisdn":"4369913485400","contractName":"Hörbi 200 5G-Power","product":{"id":5,"description":"Hörbi 200 5G-Power"},"status":{"id":1,"description":"aktiv"},"charges":[{"amount":7.49,"currency":{"id":1,"description":"EUR"},"chargeType":{"id":147,"description":"Renewal Charge"}}]}]
+        [{"id":1,"contractId":"A","msisdn":"4369912345678","contractName":"Alt","status":{"id":2,"description":"inaktiv"},"charges":[]},
+         {"id":2,"contractId":"B","msisdn":"4369912345678","contractName":"Hörbi 200 5G-Power","product":{"id":5,"description":"Hörbi 200 5G-Power"},"status":{"id":1,"description":"aktiv"},"charges":[{"amount":7.49,"currency":{"id":1,"description":"EUR"},"chargeType":{"id":147,"description":"Renewal Charge"}}]}]
         """
         let contracts = try JSONDecoder().decode([Contract].self, from: Data(json.utf8))
         let active = SnapshotMapper.activeContract(from: contracts)
         XCTAssertEqual(active?.contractId, "B")
         XCTAssertEqual(SnapshotMapper.price(for: active), "7,49 €")
-        XCTAssertEqual(Fmt.msisdn(active?.msisdn), "+43 699 13485400")
+        XCTAssertEqual(Fmt.msisdn(active?.msisdn), "+43 699 12345678")
     }
 
     func testSpendingLimitParsing() {

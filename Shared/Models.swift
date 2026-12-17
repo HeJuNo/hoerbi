@@ -183,7 +183,7 @@ struct UsageSnapshot: Codable {
 
     static let placeholder = UsageSnapshot(
         contractName: "Hörbi 200 5G-Power",
-        msisdn: "+43 699 13485400",
+        msisdn: "+43 699 12345678",
         status: "aktiv",
         price: "7,49 €",
         quotas: [
