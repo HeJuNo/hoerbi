@@ -5,37 +5,7 @@ struct DashboardView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                if let error = model.errorMessage {
-                    Text(error)
-                        .font(.footnote)
-                        .foregroundStyle(.red)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(12)
-                        .background(Color.red.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
-                }
-                if let snapshot = model.snapshot {
-                    header(snapshot)
-                    quotas(snapshot)
-                    if let balance = snapshot.balance {
-                        amountCard(title: "Guthaben", value: balance, systemImage: "eurosign.circle")
-                    }
-                    if let limit = snapshot.spendingLimit {
-                        amountCard(title: "Kostenlimit", value: limit, systemImage: "gauge.with.dots.needle.33percent")
-                    }
-                    footer(snapshot)
-                } else if model.isLoading {
-                    ProgressView("Lade Verbrauchsdaten …")
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, 60)
-                } else {
-                    Text("Noch keine Daten geladen.")
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, 60)
-                }
-            }
-            .padding(16)
+            DashboardContent()
         }
         .background(Color(.systemGroupedBackground))
         .refreshable { await model.refresh() }
@@ -46,6 +16,44 @@ struct DashboardView: View {
                 Button("Abmelden") { model.signOut() }
             }
         }
+    }
+}
+
+struct DashboardContent: View {
+    @EnvironmentObject var model: AppModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            if let error = model.errorMessage {
+                Text(error)
+                    .font(.footnote)
+                    .foregroundStyle(.red)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(12)
+                    .background(Color.red.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+            }
+            if let snapshot = model.snapshot {
+                header(snapshot)
+                quotas(snapshot)
+                if let balance = snapshot.balance {
+                    amountCard(title: "Guthaben", value: balance, systemImage: "eurosign.circle")
+                }
+                if let limit = snapshot.spendingLimit {
+                    amountCard(title: "Kostenlimit", value: limit, systemImage: "gauge.with.dots.needle.33percent")
+                }
+                footer(snapshot)
+            } else if model.isLoading {
+                ProgressView("Lade Verbrauchsdaten …")
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 60)
+            } else {
+                Text("Noch keine Daten geladen.")
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 60)
+            }
+        }
+        .padding(16)
     }
 
     private func header(_ snapshot: UsageSnapshot) -> some View {
@@ -148,8 +156,7 @@ struct QuotaRowView: View {
                 }
             }
             if !quota.isUnlimited {
-                ProgressView(value: quota.remainingFraction)
-                    .tint(Color.horbiPurple)
+                ProgressBar(fraction: quota.remainingFraction)
             }
             if let end = Fmt.dateTime(quota.endDate) {
                 Label("Gültig bis \(end)", systemImage: "clock")

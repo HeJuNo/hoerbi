@@ -3,10 +3,6 @@ import UIKit
 import WidgetKit
 import AuthenticationServices
 
-extension Color {
-    static let horbiPurple = Color(red: 80 / 255, green: 53 / 255, blue: 149 / 255)
-}
-
 @main
 struct HoerbiApp: App {
     @StateObject private var model = AppModel()
@@ -22,6 +18,7 @@ struct HoerbiApp: App {
                 }
             }
             .environmentObject(model)
+            .tint(Color.horbiPurple)
             .task { await model.onLaunch() }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active && model.isSignedIn {

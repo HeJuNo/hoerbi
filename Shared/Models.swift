@@ -26,12 +26,14 @@ enum Fmt {
         return unit.isEmpty ? text : text + " " + unit
     }
 
+    // Matches the Hörbi app, which shows "7,49 €" regardless of the symbol-first locale default.
     static func money(_ value: Double, currencyCode: String = "EUR") -> String {
         let f = NumberFormatter()
         f.locale = locale
-        f.numberStyle = .currency
-        f.currencyCode = currencyCode
-        return f.string(from: NSNumber(value: value)) ?? number(value, decimals: 2) + " €"
+        f.numberStyle = .decimal
+        f.minimumFractionDigits = 2
+        f.maximumFractionDigits = 2
+        return (f.string(from: NSNumber(value: value)) ?? String(format: "%.2f", value)) + " €"
     }
 
     static func date(_ raw: String?) -> Date? {

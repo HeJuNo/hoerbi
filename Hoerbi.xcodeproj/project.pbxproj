@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		04839AABC9F99B06C8B13425 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E7652B5D48ABAC0BFDC83A4 /* DashboardView.swift */; };
 		1AF57A1EE61AF8090821BF03 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 864208B8DF96E53342C9CA1C /* LoginView.swift */; };
+		2A81DF5C1A3B4F86387AB99B /* WidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29121D9C7DA18F5EE738053F /* WidgetView.swift */; };
 		34CE56374622A09D20BD1567 /* HoerbiWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6324435F811B193D486601A4 /* HoerbiWidgetBundle.swift */; };
 		34FAA40C42087EE148793F22 /* HoerbiWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDB577DF45D9201D29D54C /* HoerbiWidget.swift */; };
 		35BE722344110F8F65E1665C /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7223B4DC9E240B2DDFBC025 /* Models.swift */; };
@@ -16,9 +17,12 @@
 		3FF6383536B33A76F966988D /* HoerbiAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F05FA82917505C994308ABA /* HoerbiAPI.swift */; };
 		4E2E3FD1A8AC20F3A67D2DD5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 90925347C35A22ECE9FB0937 /* PrivacyInfo.xcprivacy */; };
 		5FBD6968914E1A81E163546C /* HoerbiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C635ABC4EB77D5FA8E901FF9 /* HoerbiApp.swift */; };
+		66D8418C3D510020EEC090D2 /* WidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29121D9C7DA18F5EE738053F /* WidgetView.swift */; };
 		6CB1EE03C0DB0C31C04294F4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6589580D4BF8A98BBFD18092 /* Assets.xcassets */; };
 		79A52C7BD712561DF5754B20 /* HoerbiAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F05FA82917505C994308ABA /* HoerbiAPI.swift */; };
 		89C654975DBD74419C674E20 /* HoerbiWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1129656E963704D5263D5A90 /* HoerbiWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AD8B9D9CADC4CFFD7F2A6A27 /* ProgressBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A485B9F6A9A68E22BE5AC90 /* ProgressBarView.swift */; };
+		B73F77693C9F339C44985CF0 /* ProgressBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A485B9F6A9A68E22BE5AC90 /* ProgressBarView.swift */; };
 		BA14339DAE02917006430B15 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEB61BE8E5BA107A52E2752F /* SharedStore.swift */; };
 		C05986DBF2EA41BB6A50B272 /* HoerbiTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 864A8EFA5A47D965384C1232 /* HoerbiTests.swift */; };
 		CA148F7732ED7A1EE76904B3 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7223B4DC9E240B2DDFBC025 /* Models.swift */; };
@@ -59,7 +63,9 @@
 /* Begin PBXFileReference section */
 		08044AB1AEB35D2F7B294DA2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		1129656E963704D5263D5A90 /* HoerbiWidgetExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HoerbiWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A485B9F6A9A68E22BE5AC90 /* ProgressBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBarView.swift; sourceTree = "<group>"; };
 		24620FC4602E51EBBD3C7001 /* HoerbiTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HoerbiTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		29121D9C7DA18F5EE738053F /* WidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetView.swift; sourceTree = "<group>"; };
 		6324435F811B193D486601A4 /* HoerbiWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoerbiWidgetBundle.swift; sourceTree = "<group>"; };
 		6589580D4BF8A98BBFD18092 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		6F05FA82917505C994308ABA /* HoerbiAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoerbiAPI.swift; sourceTree = "<group>"; };
@@ -76,7 +82,7 @@
 		E7223B4DC9E240B2DDFBC025 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		FEB61BE8E5BA107A52E2752F /* SharedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedStore.swift; sourceTree = "<group>"; };
 		FEEDB577DF45D9201D29D54C /* HoerbiWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoerbiWidget.swift; sourceTree = "<group>"; };
-		"TEMP_962E3BCD-5E54-4DAF-A6A3-885F47FBD40C" /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		"TEMP_C4E324FE-723A-4289-A54D-E0F77ACAD02B" /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -130,7 +136,9 @@
 			children = (
 				6F05FA82917505C994308ABA /* HoerbiAPI.swift */,
 				E7223B4DC9E240B2DDFBC025 /* Models.swift */,
+				1A485B9F6A9A68E22BE5AC90 /* ProgressBarView.swift */,
 				FEB61BE8E5BA107A52E2752F /* SharedStore.swift */,
+				29121D9C7DA18F5EE738053F /* WidgetView.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -145,10 +153,10 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		"TEMP_DD6896CA-CF70-483B-8BA6-02BE8942F558" /* hoerbi */ = {
+		"TEMP_4C1BA2DE-757B-480E-8F03-3889D138C4B8" /* hoerbi */ = {
 			isa = PBXGroup;
 			children = (
-				"TEMP_962E3BCD-5E54-4DAF-A6A3-885F47FBD40C" /* Config.xcconfig */,
+				"TEMP_C4E324FE-723A-4289-A54D-E0F77ACAD02B" /* Config.xcconfig */,
 			);
 			path = hoerbi;
 			sourceTree = "<group>";
@@ -294,7 +302,9 @@
 				5FBD6968914E1A81E163546C /* HoerbiApp.swift in Sources */,
 				1AF57A1EE61AF8090821BF03 /* LoginView.swift in Sources */,
 				35BE722344110F8F65E1665C /* Models.swift in Sources */,
+				B73F77693C9F339C44985CF0 /* ProgressBarView.swift in Sources */,
 				BA14339DAE02917006430B15 /* SharedStore.swift in Sources */,
+				66D8418C3D510020EEC090D2 /* WidgetView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -306,7 +316,9 @@
 				34FAA40C42087EE148793F22 /* HoerbiWidget.swift in Sources */,
 				34CE56374622A09D20BD1567 /* HoerbiWidgetBundle.swift in Sources */,
 				CA148F7732ED7A1EE76904B3 /* Models.swift in Sources */,
+				AD8B9D9CADC4CFFD7F2A6A27 /* ProgressBarView.swift in Sources */,
 				E6EDB3C163290774A3E54009 /* SharedStore.swift in Sources */,
+				2A81DF5C1A3B4F86387AB99B /* WidgetView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -328,7 +340,7 @@
 /* Begin XCBuildConfiguration section */
 		021369447A67010B0DE3B02A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_962E3BCD-5E54-4DAF-A6A3-885F47FBD40C" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_C4E324FE-723A-4289-A54D-E0F77ACAD02B" /* Config.xcconfig */;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = HoerbiWidget/HoerbiWidget.entitlements;
@@ -416,7 +428,7 @@
 		};
 		70E3F4D2AC8ADC55E68A68CE /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_962E3BCD-5E54-4DAF-A6A3-885F47FBD40C" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_C4E324FE-723A-4289-A54D-E0F77ACAD02B" /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -435,7 +447,7 @@
 		};
 		B446E2000917738FEEAFE40C /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_962E3BCD-5E54-4DAF-A6A3-885F47FBD40C" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_C4E324FE-723A-4289-A54D-E0F77ACAD02B" /* Config.xcconfig */;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = HoerbiWidget/HoerbiWidget.entitlements;
@@ -516,7 +528,7 @@
 		};
 		DF10F841F82CE2790806F621 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_962E3BCD-5E54-4DAF-A6A3-885F47FBD40C" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_C4E324FE-723A-4289-A54D-E0F77ACAD02B" /* Config.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
@@ -534,7 +546,7 @@
 		};
 		EB2F3F8D40674DF37D37A1EE /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_962E3BCD-5E54-4DAF-A6A3-885F47FBD40C" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_C4E324FE-723A-4289-A54D-E0F77ACAD02B" /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -553,7 +565,7 @@
 		};
 		F30A7EB81092F75AA1F4E662 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_962E3BCD-5E54-4DAF-A6A3-885F47FBD40C" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_C4E324FE-723A-4289-A54D-E0F77ACAD02B" /* Config.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;

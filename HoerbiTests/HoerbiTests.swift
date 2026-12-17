@@ -1,4 +1,5 @@
 import XCTest
+import SwiftUI
 @testable import Hoerbi
 
 final class HoerbiTests: XCTestCase {
@@ -56,5 +57,39 @@ final class HoerbiTests: XCTestCase {
     func testSpendingLimitParsing() {
         XCTAssertNil(HoerbiAPI.parseSpendingLimit(Data("[]".utf8)))
         XCTAssertEqual(HoerbiAPI.parseSpendingLimit(Data(#"[{"limit":50,"currency":"EUR"}]"#.utf8)), "50,00 €")
+    }
+}
+
+final class HoerbiRenderTests: XCTestCase {
+    @MainActor
+    func testRenderScreens() throws {
+        let size = CGSize(width: 393, height: 852)
+        let login = LoginView().environmentObject(AppModel())
+            .frame(width: size.width, height: size.height).background(Color(.systemBackground))
+        let model = AppModel()
+        model.snapshot = .placeholder
+        model.isSignedIn = true
+        let dashboard = DashboardContent().environmentObject(model)
+            .frame(width: size.width, height: size.height).background(Color(.systemGroupedBackground))
+        let entry = HoerbiEntry(date: Date(), snapshot: .placeholder, failed: false)
+        let small = HoerbiWidgetEntryView(entry: entry, familyOverride: .systemSmall)
+            .frame(width: 170, height: 170).background(Color(.systemBackground))
+        let medium = HoerbiWidgetEntryView(entry: entry, familyOverride: .systemMedium)
+            .frame(width: 360, height: 170).background(Color(.systemBackground))
+        let failedEntry = HoerbiEntry(date: Date(), snapshot: .placeholder, failed: true)
+        let smallOffline = HoerbiWidgetEntryView(entry: failedEntry, familyOverride: .systemSmall)
+            .frame(width: 170, height: 170).background(Color(.systemBackground))
+        for (name, view) in [("login", AnyView(login)), ("dashboard", AnyView(dashboard)),
+                             ("widget_small", AnyView(small)), ("widget_medium", AnyView(medium)),
+                             ("widget_offline", AnyView(smallOffline))] {
+            let renderer = ImageRenderer(content: view)
+            renderer.proposedSize = ProposedViewSize(width: size.width, height: size.height)
+            renderer.scale = 2
+            let image = try XCTUnwrap(renderer.uiImage)
+            let png = try XCTUnwrap(image.pngData())
+            if let dir = ProcessInfo.processInfo.environment["HOERBI_RENDER_DIR"] {
+                try png.write(to: URL(fileURLWithPath: dir).appendingPathComponent("render_\(name).png"))
+            }
+        }
     }
 }
