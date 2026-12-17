@@ -169,6 +169,26 @@ struct QuotaDisplay: Codable, Identifiable, Hashable {
         guard total > 0 else { return 0 }
         return min(max(available / total, 0), 1)
     }
+
+    var validityText: String? {
+        Fmt.dateTime(endDate).map { "Gültig bis \($0)" }
+    }
+
+    var symbolName: String {
+        switch type {
+        case "12": return "antenna.radiowaves.left.and.right"
+        case "13": return "globe.europe.africa"
+        case "11": return "phone.arrow.up.right"
+        case "10": return "phone"
+        default: return "gauge.with.dots.needle.33percent"
+        }
+    }
+
+    var accessibilityValueText: String {
+        let base = isUnlimited ? "Unbegrenzt" : "\(availableText) von \(totalText) übrig"
+        if let validityText { return "\(base), \(validityText)" }
+        return base
+    }
 }
 
 struct UsageSnapshot: Codable {

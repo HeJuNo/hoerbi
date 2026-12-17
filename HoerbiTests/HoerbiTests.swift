@@ -1,5 +1,6 @@
 import XCTest
 import SwiftUI
+import UIKit
 @testable import Hoerbi
 
 final class HoerbiTests: XCTestCase {
@@ -54,6 +55,13 @@ final class HoerbiTests: XCTestCase {
         XCTAssertEqual(Fmt.msisdn(active?.msisdn), "+43 699 12345678")
     }
 
+    func testQuotaSymbolsExist() {
+        for type in ["12", "13", "11", "10", "unknown"] {
+            let quota = QuotaDisplay(id: type, type: type, name: "x", unit: "GB", total: 1, available: 1, used: 0, isUnlimited: false, endDate: nil)
+            XCTAssertNotNil(UIImage(systemName: quota.symbolName), "missing SF Symbol \(quota.symbolName)")
+        }
+    }
+
     func testSpendingLimitParsing() {
         XCTAssertNil(HoerbiAPI.parseSpendingLimit(Data("[]".utf8)))
         XCTAssertEqual(HoerbiAPI.parseSpendingLimit(Data(#"[{"limit":50,"currency":"EUR"}]"#.utf8)), "50,00 €")
@@ -62,15 +70,44 @@ final class HoerbiTests: XCTestCase {
 
 final class HoerbiRenderTests: XCTestCase {
     @MainActor
+    private func snapshot<V: View>(_ view: V, size: CGSize, name: String, dark: Bool = false, largeText: Bool = false) throws {
+        let window = UIWindow(frame: CGRect(origin: .zero, size: size))
+        window.windowScene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+        window.overrideUserInterfaceStyle = dark ? .dark : .light
+        let host = UIHostingController(rootView: view)
+        if largeText {
+            host.traitOverrides.preferredContentSizeCategory = .accessibilityExtraExtraLarge
+        }
+        window.rootViewController = host
+        window.makeKeyAndVisible()
+        host.view.frame = window.bounds
+        host.view.layoutIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.5))
+        let image = UIGraphicsImageRenderer(size: size).image { _ in
+            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        }
+        let png = try XCTUnwrap(image.pngData())
+        try png.write(to: FileManager.default.temporaryDirectory.appendingPathComponent("render_\(name).png"))
+        window.isHidden = true
+    }
+
+    @MainActor
     func testRenderScreens() throws {
-        let size = CGSize(width: 393, height: 852)
-        let login = LoginView().environmentObject(AppModel())
-            .frame(width: size.width, height: size.height).background(Color(.systemBackground))
+        let phone = CGSize(width: 393, height: 852)
+        let login = NavigationStack { LoginView().environmentObject(AppModel()) }
+        try snapshot(login, size: phone, name: "login")
+
         let model = AppModel()
         model.snapshot = .placeholder
         model.isSignedIn = true
-        let dashboard = DashboardContent().environmentObject(model)
-            .frame(width: size.width, height: size.height).background(Color(.systemGroupedBackground))
+        let dashboard = NavigationStack { DashboardView().environmentObject(model) }
+        try snapshot(dashboard, size: phone, name: "dashboard")
+        try snapshot(dashboard, size: CGSize(width: 393, height: 1300), name: "dashboard_tall")
+        try snapshot(dashboard, size: CGSize(width: 393, height: 1300), name: "dashboard_dark", dark: true)
+        try snapshot(dashboard, size: CGSize(width: 393, height: 1300), name: "dashboard_large_text", largeText: true)
+        try snapshot(login, size: phone, name: "login_dark", dark: true)
+
+        // Widget views are plain SwiftUI and render with ImageRenderer.
         let entry = HoerbiEntry(date: Date(), snapshot: .placeholder, failed: false)
         let small = HoerbiWidgetEntryView(entry: entry, familyOverride: .systemSmall)
             .frame(width: 170, height: 170).background(Color(.systemBackground))
@@ -79,17 +116,15 @@ final class HoerbiRenderTests: XCTestCase {
         let failedEntry = HoerbiEntry(date: Date(), snapshot: .placeholder, failed: true)
         let smallOffline = HoerbiWidgetEntryView(entry: failedEntry, familyOverride: .systemSmall)
             .frame(width: 170, height: 170).background(Color(.systemBackground))
-        for (name, view) in [("login", AnyView(login)), ("dashboard", AnyView(dashboard)),
-                             ("widget_small", AnyView(small)), ("widget_medium", AnyView(medium)),
-                             ("widget_offline", AnyView(smallOffline))] {
+        for (name, size, view) in [("widget_small", CGSize(width: 170, height: 170), AnyView(small)),
+                                   ("widget_medium", CGSize(width: 360, height: 170), AnyView(medium)),
+                                   ("widget_offline", CGSize(width: 170, height: 170), AnyView(smallOffline))] {
             let renderer = ImageRenderer(content: view)
             renderer.proposedSize = ProposedViewSize(width: size.width, height: size.height)
             renderer.scale = 2
             let image = try XCTUnwrap(renderer.uiImage)
             let png = try XCTUnwrap(image.pngData())
-            if let dir = ProcessInfo.processInfo.environment["HOERBI_RENDER_DIR"] {
-                try png.write(to: URL(fileURLWithPath: dir).appendingPathComponent("render_\(name).png"))
-            }
+            try png.write(to: FileManager.default.temporaryDirectory.appendingPathComponent("render_\(name).png"))
         }
     }
 }
