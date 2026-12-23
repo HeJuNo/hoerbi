@@ -15,16 +15,23 @@ env:
 jobs:
   create_certs:
     name: Certificates
-    runs-on: xcode-27
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v5
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
 
       - name: Install Project Dependencies
         run: bundle install
 
       - name: Sync clock
-        run: sudo sntp -sS time.windows.com
+        run: |
+          sudo chronyc waitsync 15
+          sudo chronyc -N tracking
 
       - name: Fastlane Certificates
         run: bundle exec fastlane ${{ inputs.nuke && 'nuke_certs' || 'certs' }}
